@@ -7,4 +7,6 @@ passlib[bcrypt]==1.7.4
 python-jose[cryptography]==3.3.0  
 pydantic==2.8.2
 pydantic-settings==2.5.2
+pydantic[email]
+python-multipart
 asyncpg==0.29.0

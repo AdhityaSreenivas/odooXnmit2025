@@ -1,17 +1,53 @@
+# app/schemas/project.py
 from pydantic import BaseModel
-from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 
-class ProjectBase(BaseModel):
+# -------------------------
+# Project Schemas
+# -------------------------
+
+class ProjectCreate(BaseModel):
     name: str
+    description: str
+
+class ProjectUpdate(BaseModel):
+    name: Optional[str] = None
     description: Optional[str] = None
 
-class ProjectCreate(ProjectBase):
-    pass
-
-class ProjectOut(ProjectBase):
+class ProjectOut(BaseModel):
     id: int
-    created_at: datetime
+    name: str
+    description: str
 
     class Config:
-        from_attributes = True
+        orm_mode = True
+
+# -------------------------
+# Project Membership Schemas
+# -------------------------
+
+class ProjectMembershipCreate(BaseModel):
+    user_id: int
+    role: Optional[str] = "member"
+
+class ProjectMembershipOut(BaseModel):
+    id: int
+    user_id: int
+    project_id: int
+    role: str
+
+    class Config:
+        orm_mode = True
+
+# -------------------------
+# Project Detail Schema (On-the-fly dictionary version)
+# -------------------------
+class ProjectDetailOut(BaseModel):
+    id: int
+    name: str
+    description: str
+    members: List[ProjectMembershipOut] = []
+    tasks: List[dict] = []  # simple dictionary for tasks if you haven't defined TaskOut yet
+
+    class Config:
+        orm_mode = True

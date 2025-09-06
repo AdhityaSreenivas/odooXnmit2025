@@ -12,3 +12,4 @@ class User(Base):
 
     projects = relationship("ProjectMembership", back_populates="user")
     tasks = relationship("Task", back_populates="assignee")
+    comments = relationship("Comment", back_populates="user")

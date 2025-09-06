@@ -1,4 +1,5 @@
-import user
-import membership
-import project
-import task
+from app.models.user import *
+from app.models.membership import *
+from app.models.project import *
+from app.models.task import *
+from app.models.comment import *
