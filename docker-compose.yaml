@@ -1,0 +1,46 @@
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15
+    container_name: synergy_db
+    restart: always
+    environment:
+      POSTGRES_USER: synergysphere_user
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: synergysphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Python Backend (FastAPI)
+  backend:
+    build: ./backend
+    container_name: synergy_backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app   # bind mount local backend code
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+  # React Frontend
+  frontend:
+    build: ./frontend
+    container_name: synergy_frontend
+    command: npm start
+    volumes:
+      - ./frontend:/app    # bind mount local frontend code
+      - /app/node_modules  # named container-only volume so node_modules doesn’t get clobbered
+    ports:
+      - "3000:3000"
+    environment:
+      - CHOKIDAR_USEPOLLING=true   # ensures hot reload works inside Docker
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:   # named volume for postgres persistence
