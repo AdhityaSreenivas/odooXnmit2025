@@ -6,8 +6,8 @@ AUTH
    Register a new user
    [name, email, password] -> [id, name, email]
 
-2. POST /auth/token
-   Login and get JWT
+2. POST /auth/login
+   Login and get JWT (form fields: username, password)
    [username (email), password] -> [access_token, token_type]
 
 3. GET /auth/me
@@ -22,16 +22,16 @@ USERS
    List all users
    [] -> list of users
 
-2. GET /user/{user_id}
+2. GET /users/{user_id}
    Get user by ID
    [] -> user info
 
 3. PUT /users/{user_id}
-   Updated user info
+   Update user info (only your own account)
    [name, email] -> updated user info
 
 4. DELETE /users/{user_id}
-   Delete a user
+   Delete a user (only your own account)
    [] -> success / fail message
 
 ========

@@ -40,6 +40,11 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# BAD PRACTICE
-# NEVER PUSH .env TO PROD
-# *.env 
+# Local environment (copy .env.example to .env)
+.env
+*.env
+!.env.example
+
+# Frontend
+node_modules/
+frontend/build/
