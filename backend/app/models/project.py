@@ -11,6 +11,6 @@ class Project(Base):
     description = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    members = relationship("ProjectMembership", back_populates="project")
-    tasks = relationship("Task", back_populates="project")
-    comments = relationship("Comment", back_populates="project")
+    members = relationship("ProjectMembership", back_populates="project", cascade="all, delete-orphan")
+    tasks = relationship("Task", back_populates="project", cascade="all, delete-orphan")
+    comments = relationship("Comment", back_populates="project", cascade="all, delete-orphan")

@@ -12,7 +12,10 @@ router = APIRouter()
 # List all users
 # ----------------------
 @router.get("/", response_model=List[schemas.UserOut])
-def list_users(db: Session = Depends(get_db)):
+def list_users(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
     users = db.query(models.User).all()
     return users
 
@@ -20,7 +23,11 @@ def list_users(db: Session = Depends(get_db)):
 # Get user by ID
 # ----------------------
 @router.get("/{user_id}", response_model=schemas.UserOut)
-def get_user(user_id: int, db: Session = Depends(get_db)):
+def get_user(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
     user = db.query(models.User).filter(models.User.id == user_id).first()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

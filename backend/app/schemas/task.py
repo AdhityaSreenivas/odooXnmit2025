@@ -1,48 +1,41 @@
 # app/schemas/task.py
-from pydantic import BaseModel
-from typing import Optional
 from datetime import date
+from typing import Optional
+
+from pydantic import BaseModel, ConfigDict
+
+from app.models.task import TaskStatus
 
 
-# -----------------------------
-# For creating a task
-# -----------------------------
 class TaskCreate(BaseModel):
+    """Body for POST /projects/{project_id}/tasks."""
+
     title: str
     description: Optional[str] = None
     assignee_id: Optional[int] = None
     due_date: Optional[date] = None
-    status: Optional[str] = "todo"  # default status
-
-    class Config:
-        orm_mode = True
+    status: TaskStatus = TaskStatus.TODO  # "To-Do", "In Progress" or "Done"
 
 
-# -----------------------------
-# For updating a task
-# -----------------------------
 class TaskUpdate(BaseModel):
-    title: Optional[str]
-    description: Optional[str]
-    assignee_id: Optional[int]
-    due_date: Optional[date]
-    status: Optional[str]
+    """Body for PUT /tasks/{task_id}. Send only the fields to change."""
 
-    class Config:
-        orm_mode = True
+    title: Optional[str] = None
+    description: Optional[str] = None
+    assignee_id: Optional[int] = None
+    due_date: Optional[date] = None
+    status: Optional[TaskStatus] = None
 
 
-# -----------------------------
-# For returning task info
-# -----------------------------
 class TaskOut(BaseModel):
+    """Task as returned by the API."""
+
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     title: str
     description: Optional[str] = None
-    assignee_id: Optional[int]
+    assignee_id: Optional[int] = None
     due_date: Optional[date] = None
-    status: str
+    status: TaskStatus
     project_id: int
-
-    class Config:
-        orm_mode = True

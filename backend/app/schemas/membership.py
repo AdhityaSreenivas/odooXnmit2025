@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 class MembershipBase(BaseModel):
     role: str = "member"
@@ -12,5 +12,4 @@ class MembershipOut(MembershipBase):
     user_id: int
     project_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

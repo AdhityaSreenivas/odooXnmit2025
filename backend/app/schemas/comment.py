@@ -1,5 +1,5 @@
 # app/schemas/comment.py
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from datetime import datetime
 
@@ -10,8 +10,7 @@ from datetime import datetime
 class CommentCreate(BaseModel):
     content: str
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # -----------------------------
@@ -20,8 +19,7 @@ class CommentCreate(BaseModel):
 class CommentUpdate(BaseModel):
     content: str
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # -----------------------------
@@ -34,5 +32,4 @@ class CommentOut(BaseModel):
     user_id: int
     created_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

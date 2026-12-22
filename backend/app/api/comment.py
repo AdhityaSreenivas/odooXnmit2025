@@ -1,4 +1,4 @@
-# app/api/comments.py
+# app/api/comment.py
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app import models, schemas
@@ -29,7 +29,11 @@ def add_comment(
 
 
 @router.get("/tasks/{task_id}/comments", response_model=list[schemas.CommentOut])
-def get_comments(task_id: int, db: Session = Depends(get_db)):
+def get_comments(
+    task_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
     return db.query(models.Comment).filter(models.Comment.task_id == task_id).all()
 
 

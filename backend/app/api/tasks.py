@@ -57,7 +57,11 @@ def get_project_tasks(
 # Get task details
 # -----------------------------
 @router.get("/tasks/{task_id}", response_model=dict)
-def get_task(task_id: int, db: Session = Depends(get_db)):
+def get_task(
+    task_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
     task = db.query(models.Task).filter(models.Task.id == task_id).first()
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
@@ -68,7 +72,7 @@ def get_task(task_id: int, db: Session = Depends(get_db)):
         "title": task.title,
         "description": task.description,
         "assignee": {"id": task.assignee.id, "name": task.assignee.name} if task.assignee else None,
-        "status": task.status,
+        "status": task.status.value if task.status else None,
         "comments": [{"id": c.id, "content": c.content, "user_id": c.user_id} for c in task.comments],
         "due_date": task.due_date,
     }

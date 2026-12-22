@@ -1,5 +1,5 @@
 # app/schemas/project.py
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional, List
 
 # -------------------------
@@ -19,8 +19,7 @@ class ProjectOut(BaseModel):
     name: str
     description: str
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 # -------------------------
 # Project Membership Schemas
@@ -36,8 +35,7 @@ class ProjectMembershipOut(BaseModel):
     project_id: int
     role: str
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 # -------------------------
 # Project Detail Schema (On-the-fly dictionary version)
@@ -49,5 +47,4 @@ class ProjectDetailOut(BaseModel):
     members: List[ProjectMembershipOut] = []
     tasks: List[dict] = []  # simple dictionary for tasks if you haven't defined TaskOut yet
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
